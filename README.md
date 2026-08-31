@@ -2,6 +2,14 @@
 
 Power BI and SQL project that analyzes loan applications, funding, repayments, portfolio quality, and borrower risk across 38,576 loan records.
 
+[![Portfolio](https://img.shields.io/badge/Portfolio-View%20case%20study-2563eb?style=flat-square)](https://omarrez2.github.io/projects/bank-loan-analysis/) ![Power BI](https://img.shields.io/badge/Power%20BI-DAX-f2c811?style=flat-square&logo=powerbi&logoColor=111827) ![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-cc2927?style=flat-square&logo=microsoftsqlserver&logoColor=white)
+
+**Full portfolio case study:** [omarrez2.github.io/projects/bank-loan-analysis](https://omarrez2.github.io/projects/bank-loan-analysis/)
+
+## Decision focus
+
+Give portfolio leaders a balanced view of lending growth, repayment health, and the segments driving credit risk.
+
 ## Dashboard preview
 
 ![Bank Loan dashboard](./powerbi-ui-final.png)
@@ -29,6 +37,12 @@ The report provides a three-page view of the lending portfolio: Summary, Overvie
 - Good loans accounted for approximately $370.2M in funded amount.
 - Charged-off loans accounted for approximately $65.5M in funded amount.
 - The report compares current month performance with the previous month for applications, funding, collections, interest rate, and DTI.
+
+## Recommended actions
+
+- Keep the good- versus bad-loan split visible beside growth KPIs so expansion never hides risk deterioration.
+- Investigate charged-off applications by grade, purpose, and term to identify segments needing tighter review.
+- Compare month-over-month repayment and funding movement by risk tier to support earlier intervention.
 
 ## Analysis coverage
 
