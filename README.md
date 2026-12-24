@@ -1,6 +1,13 @@
 # Bank loan portfolio analysis
 
-The charge-off rate rises with every loan grade, from 5.7% for grade A to 31.3% for grade G.
+<p>
+  <picture>
+    <source media="(max-width: 1011px)" srcset="assets/finding-phone.svg">
+    <img src="assets/finding.svg" width="100%" alt="Bank Loan: charge-offs climb from 5.7% of grade A loans to 31.3% of grade G. B 11.5%, C 16.0%, D 20.7%, E 24.8%, F 30.3%.">
+  </picture>
+</p>
+
+Across all 38,576 loans, 13.82% were charged off.
 
 [Case study](https://omarrez2.github.io/projects/bank-loan-analysis/) · [Power BI report](Bank%20Loan.pbix) · [SQL queries](Bank%20Loan.sql)
 
