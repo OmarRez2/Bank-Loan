@@ -1,87 +1,81 @@
-# Bank Loan Portfolio Analysis
+# Bank loan portfolio analysis
 
-Power BI and SQL project that analyzes loan applications, funding, repayments, portfolio quality, and borrower risk across 38,576 loan records.
+The charge-off rate rises with every loan grade, from 5.7% for grade A to 31.3% for grade G.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-View%20case%20study-2563eb?style=flat-square)](https://omarrez2.github.io/projects/bank-loan-analysis/) ![Power BI](https://img.shields.io/badge/Power%20BI-DAX-f2c811?style=flat-square&logo=powerbi&logoColor=111827) ![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-cc2927?style=flat-square&logo=microsoftsqlserver&logoColor=white)
+[Case study](https://omarrez2.github.io/projects/bank-loan-analysis/) · [Power BI report](Bank%20Loan.pbix) · [SQL queries](Bank%20Loan.sql)
 
-**Full portfolio case study:** [omarrez2.github.io/projects/bank-loan-analysis](https://omarrez2.github.io/projects/bank-loan-analysis/)
+![Summary page of the Bank Loan report open in Power BI Desktop, with the ribbon, data pane and page tabs around it. It shows five KPI cards with month-to-date values, good and bad loan donut charts, and a loan status table.](powerbi-ui-final.png)
 
-## Decision focus
+## The question
 
-Give portfolio leaders a balanced view of lending growth, repayment health, and the segments driving credit risk.
+Is the loan portfolio growing in a healthy way, and which borrowers carry the charge-off risk? A single good-loan percentage hides where that risk sits.
 
-## Dashboard preview
+## Headline figures
 
-![Bank Loan dashboard](./powerbi-ui-final.png)
-
-## Project overview
-
-The report provides a three-page view of the lending portfolio: Summary, Overview, and Details. It combines executive KPIs, month-to-date comparisons, loan-quality segmentation, and drill-down analysis by state, grade, purpose, term, employment length, and home ownership.
-
-## Key KPIs
-
-| Metric | Result |
+| Measure | Result |
 |---|---:|
 | Loan applications | 38,576 |
-| Total funded amount | $435.76M |
-| Total amount received | $473.07M |
+| Funded amount | $435.76M |
+| Amount received | $473.07M |
 | Average interest rate | 12.05% |
 | Average debt-to-income ratio | 13.33% |
-| Good-loan share | 86.18% |
-| Charged-off share | 13.82% |
+| Good loans (Fully Paid or Current) | 86.18% |
+| Charged-off loans | 13.82% |
 
-## Key findings
+## What I found
 
-- 33,243 applications were classified as good loans (Fully Paid or Current).
-- 5,333 applications were charged off.
-- Good loans accounted for approximately $370.2M in funded amount.
-- Charged-off loans accounted for approximately $65.5M in funded amount.
-- The report compares current month performance with the previous month for applications, funding, collections, interest rate, and DTI.
+| Grade | A | B | C | D | E | F | G |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Charge-off rate | 5.7% | 11.5% | 16.0% | 20.7% | 24.8% | 30.3% | 31.3% |
 
-## Recommended actions
+- 60-month loans are charged off about twice as often as 36-month loans (22.3% against 10.7%).
+- Small business is the riskiest purpose, with 25.6% of its loans charged off.
+- Charged-off loans took $65.5M of funding and returned $37.3M.
 
-- Keep the good- versus bad-loan split visible beside growth KPIs so expansion never hides risk deterioration.
-- Investigate charged-off applications by grade, purpose, and term to identify segments needing tighter review.
-- Compare month-over-month repayment and funding movement by risk tier to support earlier intervention.
+My advice from this: show charge-off rate by grade and term next to the growth figures, and look first at the approval rules for 60-month and small business loans. These are suggestions and have not been tested.
 
-## Analysis coverage
+## What I built
 
-- Total, month-to-date, and month-over-month KPIs
-- Good-loan versus bad-loan segmentation
-- Loan-status performance grid
-- Funding and repayment analysis
-- Interest-rate and DTI monitoring
-- State, grade, purpose, term, employment, and home-ownership analysis
+A Power BI report with three pages, DAX measures, a custom colour theme and T-SQL queries.
 
-## Technology
+- **Summary:** headline figures with month-to-date and month-over-month change, good against bad loans, and a loan status table.
+- **Overview:** breakdowns by month, state, term, employment length and purpose, with a selector that switches the measure shown.
+- **Details:** a loan-level table that includes grade, purpose and home ownership.
 
-- Power BI and DAX
-- SQL Server and T-SQL
-- Excel / CSV data preparation
-- Custom Power BI JSON theme
+Filters for state, grade and purpose narrow the pages.
 
-## Repository guide
+The SQL file covers total, month-to-date and previous month-to-date figures, and ends with three portfolio quality queries: good against charged-off loans, the loan status grid, and charge-off rate by grade. Month to date means loans issued in the latest issue month, so "amount received" there is what those loans have paid.
 
-| File | Purpose |
-|---|---|
-| `Bank Loan.pbix` | Interactive Power BI report |
-| `Bank Loan.sql` | KPI and period-comparison SQL queries |
-| `financial_loan.csv` | Loan-level analysis dataset |
-| `bank-loan-modern-theme.json` | Custom Power BI theme |
-| `powerbi-ui-final.png` | Dashboard preview |
+## How the numbers were checked
 
-## How to explore
+- The three portfolio quality queries were run in SQL Server and match a separate pandas calculation on `financial_loan.csv`.
+- The status grid also matches the loan status table in the screenshot.
+- The term and purpose rates were computed from the CSV with pandas. They are not in the SQL file.
+
+## What the data cannot show
+
+- This is a public dataset of loans issued in 2021. I have not confirmed its original source.
+- Current loans (1,098) count as good but have not finished repaying.
+- Rates count loans, not money.
+- Grade G has only 313 loans, so the small step from F to G is the least certain.
+- Grade explains how charge-offs are spread, not why a borrower stops paying.
+
+## How to run it
 
 1. Open `Bank Loan.pbix` in Power BI Desktop.
-2. Use the Summary page for portfolio health and high-level KPIs.
-3. Use Overview for trends and segment comparisons.
-4. Use Details for loan-level review.
-5. Run `Bank Loan.sql` against a SQL Server table named `Bank_loan_data` to reproduce the core KPIs.
+2. For the SQL, load `financial_loan.csv` into a SQL Server table named `Bank_loan_data`. The CSV writes dates as day-month-year, so import the date columns as dates in that order.
+3. Run `Bank Loan.sql` in that database.
 
-## Data note
+## Files
 
-The dataset is published for educational and portfolio analysis. Confirm the original source and redistribution terms before using it commercially.
+| File | What it is |
+|---|---|
+| [Bank Loan.pbix](Bank%20Loan.pbix) | The Power BI report |
+| [Bank Loan.sql](Bank%20Loan.sql) | KPI and portfolio quality queries |
+| [financial_loan.csv](financial_loan.csv) | Loan-level source data |
+| [bank-loan-modern-theme.json](bank-loan-modern-theme.json) | Custom Power BI theme |
+| [powerbi-ui-final.png](powerbi-ui-final.png) | Screenshot of the Summary page |
 
-## Author
+Check the dataset's original source and terms before using it commercially.
 
-[OmarRez2](https://github.com/OmarRez2)
+Built by [Omar Rezk](https://omarrez2.github.io) · [LinkedIn](https://www.linkedin.com/in/omar-rezk-70868b211/) · [More projects](https://omarrez2.github.io/projects/)
